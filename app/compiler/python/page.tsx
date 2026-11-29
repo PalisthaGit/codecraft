@@ -44,11 +44,77 @@ print("Hello, World!")
 // Each printed chunk has a kind so we can colour errors red.
 type OutputChunk = { kind: "text" | "error"; text: string };
 
+// ── Escape helper ─────────────────────────────────────────────────────────────
+function esc(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// ── Python syntax highlighter ─────────────────────────────────────────────────
+// Same color tokens as the JS highlighter in the HTML compiler.
+function highlightPython(code: string, dark: boolean) {
+  const C = dark
+    ? { keyword: "#c792ea", string: "#c3e88d", comment: "#546e7a", number: "#f78c6c", text: "#e2e8f0" }
+    : { keyword: "#7c3aed", string: "#166534", comment: "#9ca3af", number: "#b45309", text: "#1e293b" };
+
+  const KEYWORDS = new Set([
+    "and","as","assert","async","await","break","class","continue","def",
+    "del","elif","else","except","finally","for","from","global","if",
+    "import","in","is","lambda","nonlocal","not","or","pass","raise",
+    "return","try","while","with","yield","True","False","None","print",
+  ]);
+
+  let result = "";
+  let i = 0;
+
+  while (i < code.length) {
+    // Single-line comment
+    if (code[i] === "#") {
+      const end = code.indexOf("\n", i);
+      const chunk = end === -1 ? code.slice(i) : code.slice(i, end);
+      result += `<span style="color:${C.comment};font-style:italic">${esc(chunk)}</span>`;
+      i += chunk.length;
+    // Triple-quoted strings
+    } else if (code.slice(i, i + 3) === '"""' || code.slice(i, i + 3) === "'''") {
+      const q = code.slice(i, i + 3);
+      let str = q; i += 3;
+      while (i < code.length && code.slice(i, i + 3) !== q) str += code[i++];
+      if (i < code.length) { str += q; i += 3; }
+      result += `<span style="color:${C.string}">${esc(str)}</span>`;
+    // Single-quoted strings
+    } else if (code[i] === '"' || code[i] === "'") {
+      const q = code[i];
+      let str = q; i++;
+      while (i < code.length && code[i] !== q && code[i] !== "\n") {
+        if (code[i] === "\\") str += code[i++];
+        str += code[i++];
+      }
+      if (i < code.length && code[i] === q) { str += q; i++; }
+      result += `<span style="color:${C.string}">${esc(str)}</span>`;
+    // Identifiers / keywords
+    } else if (/[a-zA-Z_]/.test(code[i])) {
+      let word = "";
+      while (i < code.length && /[a-zA-Z0-9_]/.test(code[i])) word += code[i++];
+      result += KEYWORDS.has(word)
+        ? `<span style="color:${C.keyword}">${esc(word)}</span>`
+        : esc(word);
+    // Numbers
+    } else if (/[0-9]/.test(code[i])) {
+      let num = "";
+      while (i < code.length && /[0-9._]/.test(code[i])) num += code[i++];
+      result += `<span style="color:${C.number}">${esc(num)}</span>`;
+    } else {
+      result += esc(code[i++]);
+    }
+  }
+  return result;
+}
+
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function PythonCompilerPage() {
 
   // ── Code + output state ──────────────────────────────────────────────────
   const [code, setCode]           = useState(DEFAULT_CODE);
+  const [highlighted, setHighlighted] = useState("");
   const [output, setOutput]       = useState<OutputChunk[]>([]);
   const [isRunning, setIsRunning] = useState(false);
 
@@ -101,6 +167,11 @@ export default function PythonCompilerPage() {
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
+
+  // ── Syntax highlight whenever code or theme changes ───────────────────────
+  useEffect(() => {
+    setHighlighted(highlightPython(code, dark));
+  }, [code, dark]);
 
   // ── Resizable divider (desktop) ───────────────────────────────────────────
   const onDividerMouseDown = useCallback((e: React.MouseEvent) => {
@@ -646,42 +717,59 @@ export default function PythonCompilerPage() {
           overflow: "hidden",
         }}>
           {/*
-           * Plain textarea — no syntax highlighting, keeping it simple.
-           * Tab inserts 4 spaces (Python convention, unlike HTML's 2).
+           * Overlay editor: a <pre> with syntax-highlighted HTML sits behind a
+           * transparent <textarea> so the user can type normally while seeing colors.
+           * Same technique as the HTML compiler. Tab inserts 4 spaces (Python convention).
            */}
-          <textarea
-            ref={textareaRef}
-            value={code}
-            onChange={e => setCode(e.target.value)}
-            onKeyDown={e => {
-              // Tab → insert 4 spaces
-              if (e.key === "Tab") {
-                e.preventDefault();
-                const s = e.currentTarget.selectionStart;
-                const newVal = code.slice(0, s) + "    " + code.slice(e.currentTarget.selectionEnd);
-                setCode(newVal);
-                // Restore cursor position after the inserted spaces
-                setTimeout(() => {
-                  if (textareaRef.current) {
-                    textareaRef.current.selectionStart = s + 4;
-                    textareaRef.current.selectionEnd   = s + 4;
-                  }
-                }, 0);
-              }
-            }}
-            spellCheck={false}
-            placeholder="Write your Python code here…"
-            style={{
-              flex: 1, width: "100%", margin: 0,
-              padding: PAD,
-              fontFamily: FONT, fontSize: FONT_SIZE, lineHeight: LINE_H,
-              background: editorBg, color: text,
-              caretColor: dark ? "#e2e8f0" : "#1e293b",
-              border: "none", outline: "none", resize: "none",
-              whiteSpace: "pre", overflowX: "auto", overflowY: "scroll",
-              boxSizing: "border-box", tabSize: 4,
-            }}
-          />
+          <div style={{ position: "relative", flex: 1, overflow: "hidden", background: editorBg }}>
+            {/* Highlighted layer — pointer-events:none so clicks fall through to textarea */}
+            <pre
+              aria-hidden
+              style={{
+                position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+                margin: 0, padding: PAD,
+                fontFamily: FONT, fontSize: FONT_SIZE, fontWeight: 600, lineHeight: LINE_H,
+                background: "transparent", color: text,
+                overflow: "scroll", scrollbarWidth: "none",
+                whiteSpace: "pre-wrap", wordWrap: "break-word",
+                pointerEvents: "none", boxSizing: "border-box",
+              }}
+              dangerouslySetInnerHTML={{ __html: highlighted + "\n" }}
+            />
+            {/* Editable layer — transparent text so highlights show through */}
+            <textarea
+              ref={textareaRef}
+              value={code}
+              onChange={e => setCode(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === "Tab") {
+                  e.preventDefault();
+                  const s = e.currentTarget.selectionStart;
+                  const newVal = code.slice(0, s) + "    " + code.slice(e.currentTarget.selectionEnd);
+                  setCode(newVal);
+                  setTimeout(() => {
+                    if (textareaRef.current) {
+                      textareaRef.current.selectionStart = s + 4;
+                      textareaRef.current.selectionEnd   = s + 4;
+                    }
+                  }, 0);
+                }
+              }}
+              spellCheck={false}
+              style={{
+                position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+                width: "100%", height: "100%",
+                margin: 0, padding: PAD,
+                fontFamily: FONT, fontSize: FONT_SIZE, fontWeight: 600, lineHeight: LINE_H,
+                background: "transparent", color: "transparent",
+                caretColor: dark ? "#e2e8f0" : "#1e293b",
+                border: "none", outline: "none", resize: "none",
+                whiteSpace: "pre-wrap", wordWrap: "break-word",
+                overflowY: "scroll", overflowX: "hidden",
+                boxSizing: "border-box", tabSize: 4,
+              }}
+            />
+          </div>
         </div>
 
         {/* ── Resizable divider (desktop only) ───────────────────────── */}
