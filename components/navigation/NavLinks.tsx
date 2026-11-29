@@ -339,27 +339,63 @@ export default function NavLinks({ onNavigate }: NavLinksProps) {
 
   // Default: top-level section list
   return (
-    <nav className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
-      <p className="px-3 mb-3 text-xs font-black uppercase tracking-widest text-[#6367ff]">
-        Tutorials
-      </p>
-      {tutorialSections.map((section) => {
-        const isActive = pathname.startsWith(section.href);
-        return (
-          <Link
-            key={section.href}
-            href={section.href}
-            onClick={onNavigate}
-            className={`block px-3 py-2 text-sm rounded-md transition-colors ${
-              isActive
-                ? "bg-[#6367ff] text-white font-semibold"
-                : "text-[#64748b] hover:bg-[#f8fafc] hover:text-[#0f172a]"
-            }`}
-          >
-            {section.title}
-          </Link>
-        );
-      })}
+    <nav className="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+      {/* Tutorials */}
+      <div>
+        <p className="px-3 mb-2 text-xs font-black uppercase tracking-widest text-[#6367ff]">
+          Tutorials
+        </p>
+        <ul className="space-y-1">
+          {tutorialSections.map((section) => {
+            const isActive = pathname.startsWith(section.href);
+            return (
+              <li key={section.href}>
+                <Link
+                  href={section.href}
+                  onClick={onNavigate}
+                  className={`block px-3 py-2 text-sm rounded-md transition-colors ${
+                    isActive
+                      ? "bg-[#6367ff] text-white font-semibold"
+                      : "text-[#64748b] hover:bg-[#f8fafc] hover:text-[#0f172a]"
+                  }`}
+                >
+                  {section.title}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Tools — compilers */}
+      <div>
+        <p className="px-3 mb-2 text-xs font-black uppercase tracking-widest text-[#6367ff]">
+          Tools
+        </p>
+        <ul className="space-y-1">
+          {[
+            { href: "/compiler/html",   label: "HTML CSS JS Compiler" },
+            { href: "/compiler/python", label: "Python Compiler"      },
+          ].map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  className={`block px-3 py-2 text-sm rounded-md transition-colors ${
+                    isActive
+                      ? "bg-[#6367ff] text-white font-semibold"
+                      : "text-[#64748b] hover:bg-[#f8fafc] hover:text-[#0f172a]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

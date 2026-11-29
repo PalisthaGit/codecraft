@@ -412,6 +412,17 @@ export default function HtmlEditorPage() {
         </div>
         <nav style={{ flex: 1, overflowY: "auto", padding: "24px 16px" }}>
           <Link href="/html" onClick={() => setMenuOpen(false)} style={{ display: "block", marginBottom: "20px", fontSize: "12px", fontWeight: 600, color: "#64748b", textDecoration: "none" }}>← All Tutorials</Link>
+          {/* Python Compiler link */}
+          <div style={{ marginBottom: "24px" }}>
+            <p style={{ padding: "0 12px", marginBottom: "8px", fontSize: "11px", fontWeight: 900, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6367ff" }}>Also Try</p>
+            <Link href="/compiler/python" onClick={() => setMenuOpen(false)} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px", borderRadius: "6px", fontSize: "14px", fontWeight: 500, color: "#374151", textDecoration: "none" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#f8fafc"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+            >
+              <span style={{ width: "10px", height: "10px", borderRadius: "50%", border: "1.5px solid #d1d5db", flexShrink: 0, display: "inline-block" }} />
+              Python Compiler
+            </Link>
+          </div>
           {htmlLessonGroups.map((group) => (
             <div key={group.title} style={{ marginBottom: "24px" }}>
               <p style={{ padding: "0 12px", marginBottom: "8px", fontSize: "11px", fontWeight: 900, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6367ff" }}>{group.title}</p>

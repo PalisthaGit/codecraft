@@ -247,7 +247,7 @@ export default function AdventCalendarClient() {
   const [openedDoors, setOpenedDoors] = useState<Set<number>>(new Set());
   const [popup, setPopup] = useState<number | null>(null);
 
-  const isUnlocked = (day: number) => day <= 3;
+  const isUnlocked = (_day: number) => true;
 
   const handleClick = (day: number) => {
     if (!isUnlocked(day)) return;
@@ -441,6 +441,22 @@ export default function AdventCalendarClient() {
           paddingTop: 'max(env(safe-area-inset-top, 0px), 2rem)',
           gap: 0,
         }}>
+
+          {/* Before you begin link */}
+          <div style={{ marginBottom: '0.75rem' }}>
+            <a
+              href="/advent-calendar/before-you-begin"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '6px',
+                background: 'rgba(255,215,0,0.1)', border: '1px solid rgba(255,215,0,0.3)',
+                borderRadius: '20px', padding: '7px 18px',
+                color: '#ffd700', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600,
+                fontFamily: 'var(--font-nunito, sans-serif)',
+              }}
+            >
+              🎄 Before you begin — what you&apos;ll build
+            </a>
+          </div>
 
           {/* Title */}
           <h1 style={{

@@ -177,38 +177,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* HTML Compiler */}
-      <section className="relative overflow-hidden bg-[#1e293b] rounded-[18px] p-8 sm:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
-        {/* Background glow */}
-        <div className="absolute -top-10 -right-10 w-64 h-64 bg-[#6367ff]/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-[#8494ff]/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Compilers — HTML and Python side-by-side cards */}
+      <section>
+        <h2 className="text-xl font-extrabold text-[#0f172a] tracking-tight mb-6">
+          Online Compilers
+        </h2>
+        <div className="grid sm:grid-cols-2 gap-5">
 
-        <div className="relative flex flex-col sm:flex-row sm:items-center gap-8">
-          {/* Icon */}
-          <div className="shrink-0 w-16 h-16 flex items-center justify-center rounded-2xl bg-[#6367ff]/20 border border-[#6367ff]/30">
-            <svg className="w-8 h-8 text-[#8494ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
-          </div>
-
-          {/* Text */}
-          <div className="flex-1 min-w-0">
-            <span className="inline-block text-[0.7rem] font-bold tracking-[0.1em] uppercase text-[#8494ff] mb-2">
-              Try it yourself
-            </span>
-            <h2 className="text-2xl font-black text-white leading-tight mb-2">
-              HTML CSS JS Compiler
-            </h2>
-            <p className="text-[#94a3b8] text-sm leading-relaxed max-w-md">
-              Write HTML, CSS, and JavaScript directly in your browser and see the result in real time. No installs, no setup. Just open it and start building.
-            </p>
-          </div>
-
-          {/* CTA */}
-          <div className="shrink-0">
+          {/* HTML CSS JS Compiler */}
+          <div className="relative overflow-hidden bg-[#1e293b] rounded-[18px] p-7 shadow-[0_8px_32px_rgba(0,0,0,0.12)] flex flex-col gap-5">
+            <div className="absolute -top-8 -right-8 w-48 h-48 bg-[#6367ff]/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative flex items-start gap-4">
+              <div className="shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-[#6367ff]/20 border border-[#6367ff]/30">
+                <svg className="w-6 h-6 text-[#8494ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <span className="inline-block text-[0.65rem] font-bold tracking-[0.1em] uppercase text-[#8494ff] mb-1">
+                  Try it yourself
+                </span>
+                <h3 className="text-lg font-black text-white leading-tight mb-1">
+                  HTML CSS JS Compiler
+                </h3>
+                <p className="text-[#94a3b8] text-sm leading-relaxed">
+                  Write HTML, CSS, and JavaScript and see the result live. No installs needed.
+                </p>
+              </div>
+            </div>
             <Link
               href="/compiler/html"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#6367ff] text-white text-sm font-bold rounded-[10px] hover:bg-[#8494ff] hover:shadow-[0_4px_20px_rgba(99,103,255,0.5)] transition-all duration-200"
+              className="relative inline-flex items-center gap-2 px-5 py-2.5 bg-[#6367ff] text-white text-sm font-bold rounded-[10px] hover:bg-[#8494ff] hover:shadow-[0_4px_20px_rgba(99,103,255,0.5)] transition-all duration-200 self-start"
             >
               Open Compiler
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -216,6 +215,39 @@ export default function HomePage() {
               </svg>
             </Link>
           </div>
+
+          {/* Python Compiler */}
+          <div className="relative overflow-hidden bg-[#1e293b] rounded-[18px] p-7 shadow-[0_8px_32px_rgba(0,0,0,0.12)] flex flex-col gap-5">
+            <div className="absolute -top-8 -right-8 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative flex items-start gap-4">
+              <div className="shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-500/30">
+                <svg className="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <span className="inline-block text-[0.65rem] font-bold tracking-[0.1em] uppercase text-emerald-400 mb-1">
+                  Runs in browser
+                </span>
+                <h3 className="text-lg font-black text-white leading-tight mb-1">
+                  Python Compiler
+                </h3>
+                <p className="text-[#94a3b8] text-sm leading-relaxed">
+                  Write and run Python code instantly. Supports print, loops, functions, input, math, random, and more.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/compiler/python"
+              className="relative inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-bold rounded-[10px] hover:bg-emerald-500 hover:shadow-[0_4px_20px_rgba(16,185,129,0.4)] transition-all duration-200 self-start"
+            >
+              Open Compiler
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </Link>
+          </div>
+
         </div>
       </section>
 

@@ -7,6 +7,10 @@ const links = {
     { label: "JavaScript", href: "/javascript" },
     { label: "Blog", href: "/blog" },
   ],
+  Tools: [
+    { label: "HTML CSS JS Compiler", href: "/compiler/html" },
+    { label: "Python Compiler", href: "/compiler/python" },
+  ],
   Company: [
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
