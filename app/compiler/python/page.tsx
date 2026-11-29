@@ -131,7 +131,7 @@ export default function PythonCompilerPage() {
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const textareaRef     = useRef<HTMLTextAreaElement>(null);
-  const inputRef        = useRef<HTMLInputElement>(null);
+  const inputRef        = useRef<HTMLTextAreaElement>(null);
 
 
   // We keep a ref copy of the output so the Worker message handler can append
@@ -855,30 +855,39 @@ export default function PythonCompilerPage() {
              * terminal prompt.  Purple colour makes it easy to spot.
              */}
             {waitingForInput && (
-              <span style={{ display: "inline" }}>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={inputValue}
-                  onChange={e => setInputValue(e.target.value)}
-                  onKeyDown={e => {
-                    if (e.key === "Enter") submitInput();
-                  }}
-
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    outline: "none",
-                    color: "#6367ff",
-                    caretColor: "#6367ff",
-                    fontFamily: FONT,
-                    fontSize: FONT_SIZE,
-                    lineHeight: LINE_H,
-                    minWidth: "180px",
-                    padding: "0 2px",
-                  }}
-                />
-              </span>
+              <textarea
+                ref={inputRef}
+                value={inputValue}
+                rows={1}
+                onChange={e => {
+                  setInputValue(e.target.value);
+                  e.target.style.height = "auto";
+                  e.target.style.height = e.target.scrollHeight + "px";
+                }}
+                onKeyDown={e => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    submitInput();
+                  }
+                }}
+                style={{
+                  display: "inline-block",
+                  verticalAlign: "top",
+                  background: "transparent",
+                  border: "none",
+                  outline: "none",
+                  resize: "none",
+                  overflow: "hidden",
+                  color: "#6367ff",
+                  caretColor: "#6367ff",
+                  fontFamily: FONT,
+                  fontSize: FONT_SIZE,
+                  lineHeight: LINE_H,
+                  minWidth: "180px",
+                  width: "80%",
+                  padding: "0 2px",
+                }}
+              />
             )}
 
 

@@ -68,12 +68,16 @@ function runPython(code) {
     // Returns a Promise that the main thread will resolve.
     inputfun: function (prompt) {
       return new Promise(function (resolve) {
-        // Send prompt to the main thread so it can show the input field.
-        // (Skulpt passes the prompt text here, so we don't need to print it
-        //  through output() separately — inputfunTakesPrompt handles that.)
         self.postMessage({ type: 'input', prompt: prompt });
-        // Store the resolver; it will be called from the 'input-response' handler above
-        inputResolve = resolve;
+        var waitStart = Date.now();
+        // Wrap resolve so execStart is offset by the time spent waiting for
+        // the user to type — the 5-second limit should only count compute time.
+        inputResolve = function (value) {
+          if (Sk.execStart !== undefined) {
+            Sk.execStart += Date.now() - waitStart;
+          }
+          resolve(value);
+        };
       });
     },
 
