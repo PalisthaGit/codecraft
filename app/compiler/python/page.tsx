@@ -132,7 +132,7 @@ export default function PythonCompilerPage() {
   // ── Refs ──────────────────────────────────────────────────────────────────
   const textareaRef     = useRef<HTMLTextAreaElement>(null);
   const inputRef        = useRef<HTMLInputElement>(null);
-  const outputBottomRef = useRef<HTMLDivElement>(null);
+
 
   // We keep a ref copy of the output so the Worker message handler can append
   // to it without reading stale React state.
@@ -196,11 +196,6 @@ export default function PythonCompilerPage() {
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
   }, []);
-
-  // ── Auto-scroll output when new content arrives ───────────────────────────
-  useEffect(() => {
-    outputBottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [output, waitingForInput]);
 
   // ── Auto-focus the input field when Python calls input() ──────────────────
   useEffect(() => {
@@ -809,7 +804,7 @@ export default function PythonCompilerPage() {
            * Errors are shown in red (#f87171); normal output in the editor colour.
            */}
           <div style={{
-            flex: 1, overflowY: "auto",
+            flex: 1, overflowY: isMobile ? "auto" : "hidden",
             padding: PAD,
             fontFamily: FONT, fontSize: FONT_SIZE, lineHeight: LINE_H,
             pointerEvents: dragging ? "none" : "auto",
@@ -851,11 +846,10 @@ export default function PythonCompilerPage() {
                   onKeyDown={e => {
                     if (e.key === "Enter") submitInput();
                   }}
-                  placeholder="type here, press Enter"
+
                   style={{
                     background: "transparent",
                     border: "none",
-                    borderBottom: `1.5px solid ${subtext}`,
                     outline: "none",
                     color: "#6367ff",
                     caretColor: "#6367ff",
@@ -869,8 +863,7 @@ export default function PythonCompilerPage() {
               </span>
             )}
 
-            {/* Invisible anchor for auto-scroll */}
-            <div ref={outputBottomRef} />
+
           </div>
 
           {/* Overlay to block mouse events while the divider is being dragged */}
