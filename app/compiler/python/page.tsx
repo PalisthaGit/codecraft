@@ -748,6 +748,24 @@ export default function PythonCompilerPage() {
                       textareaRef.current.selectionEnd   = s + 4;
                     }
                   }, 0);
+                } else if (e.key === "Enter") {
+                  e.preventDefault();
+                  const s = e.currentTarget.selectionStart;
+                  const textBefore = code.slice(0, s);
+                  const lastNewline = textBefore.lastIndexOf("\n");
+                  const currentLine = textBefore.slice(lastNewline + 1);
+                  const indent = currentLine.match(/^(\s*)/)?.[1] ?? "";
+                  const extraIndent = currentLine.trimEnd().endsWith(":") ? "    " : "";
+                  const insertion = "\n" + indent + extraIndent;
+                  const newVal = code.slice(0, s) + insertion + code.slice(e.currentTarget.selectionEnd);
+                  setCode(newVal);
+                  setTimeout(() => {
+                    if (textareaRef.current) {
+                      const newPos = s + insertion.length;
+                      textareaRef.current.selectionStart = newPos;
+                      textareaRef.current.selectionEnd   = newPos;
+                    }
+                  }, 0);
                 }
               }}
               spellCheck={false}
