@@ -79,6 +79,13 @@ const tracks = [
     lessons: 3,
     href: "/javascript",
   },
+  {
+    title: "Python",
+    description:
+      "Learn Python from scratch — step by step, with real projects woven throughout so you actually understand it.",
+    lessons: 32,
+    href: "/python",
+  },
 ];
 
 export default function HomePage() {

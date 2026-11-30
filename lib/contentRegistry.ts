@@ -1,6 +1,7 @@
 import { htmlLessons } from "@/data/htmlLessons";
 import { cssLessons } from "@/data/cssLessons";
 import { javascriptLessons } from "@/data/javascriptLessons";
+import { pythonLessons } from "@/data/pythonLessons";
 
 export interface ContentMeta {
   slug: string;
@@ -32,6 +33,11 @@ export const contentRegistry: Record<string, ContentSection> = {
     title: "JavaScript",
     basePath: "/javascript",
     lessons: javascriptLessons,
+  },
+  python: {
+    title: "Python",
+    basePath: "/python",
+    lessons: pythonLessons,
   },
   blog: {
     title: "Blog",

@@ -39,6 +39,7 @@ export default function RootLayout({
         className={`${nunito.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <Script src="/js/editor.js" strategy="afterInteractive" />
+        <Script src="/js/python-editor.js" strategy="afterInteractive" />
         <AppLayout>{children}</AppLayout>
       </body>
     </html>

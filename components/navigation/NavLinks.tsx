@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { htmlLessonGroups } from "@/data/htmlLessons";
 import { cssLessonGroups } from "@/data/cssLessons";
 import { javascriptLessons } from "@/data/javascriptLessons";
+import { pythonLessons } from "@/data/pythonLessons";
 import type { ContentMeta } from "@/lib/contentRegistry";
 import type { LessonGroup } from "@/data/htmlLessons";
 
@@ -251,6 +252,7 @@ const tutorialSections = [
   { title: "HTML Basics", href: "/html" },
   { title: "CSS Fundamentals", href: "/css" },
   { title: "JavaScript", href: "/javascript" },
+  { title: "Python", href: "/python" },
 ];
 
 export default function NavLinks({ onNavigate }: NavLinksProps) {
@@ -315,6 +317,19 @@ export default function NavLinks({ onNavigate }: NavLinksProps) {
         title="JavaScript"
         lessons={javascriptLessons}
         basePath="/javascript"
+        pathname={pathname}
+        completed={completed}
+        onNavigate={onNavigate}
+      />
+    );
+  }
+
+  if (pathname.startsWith("/python")) {
+    return (
+      <FlatSectionNav
+        title="Python"
+        lessons={pythonLessons}
+        basePath="/python"
         pathname={pathname}
         completed={completed}
         onNavigate={onNavigate}

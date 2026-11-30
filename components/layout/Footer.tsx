@@ -5,6 +5,7 @@ const links = {
     { label: "HTML Basics", href: "/html" },
     { label: "CSS Fundamentals", href: "/css" },
     { label: "JavaScript", href: "/javascript" },
+    { label: "Python", href: "/python" },
     { label: "Blog", href: "/blog" },
   ],
   Tools: [

@@ -1,0 +1,124 @@
+<div class="definition">
+  To print something in Python, we use <strong>print()</strong> — whatever we want to show on screen, we put inside the parentheses.
+</div>
+
+<h2>Printing Numbers</h2>
+
+<p>To print a number, just put it inside <code>print()</code>:</p>
+
+<pre><code class="language-python">print(5)</code></pre>
+
+<p>Output:</p>
+
+<pre><code>5</code></pre>
+
+<p>Decimal numbers work the same way:</p>
+
+<pre><code class="language-python">print(3.78)</code></pre>
+
+<pre><code>3.78</code></pre>
+
+<p>You can also use multiple <code>print()</code> statements. Each one prints on its own line:</p>
+
+<pre><code class="language-python">print(5)
+print(3.78)</code></pre>
+
+<pre><code>5
+3.78</code></pre>
+
+<h2>Calculations Inside print()</h2>
+
+<p>You can do math directly inside <code>print()</code> and Python will show you the result:</p>
+
+<pre><code class="language-python">print(5 + 1)   # 6
+print(6.1 * 2) # 12.2
+print(4 + 3 + 4) # 11</code></pre>
+
+<pre><code>6
+12.2
+11</code></pre>
+
+<section class="try-python">
+  <template class="try-default-python">
+print(5)
+print(3.78)
+print(5 + 1)
+print(6.1 * 2)
+  </template>
+</section>
+
+<h2>Printing Text</h2>
+
+<p>To print text, wrap it in quotation marks. Without them, Python thinks it's a variable name and throws an error:</p>
+
+<pre><code class="language-python">print(hello)   # ❌ Error — Python looks for a variable called hello</code></pre>
+
+<pre><code class="language-python">print("hello") # ✅ Correct</code></pre>
+
+<pre><code>hello</code></pre>
+
+<p>You can use either double quotes <code>"..."</code> or single quotes <code>'...'</code> — both work exactly the same:</p>
+
+<pre><code class="language-python">print("hello")
+print('I am learning Python')</code></pre>
+
+<pre><code>hello
+I am learning Python</code></pre>
+
+<div class="tip">
+  <span>💡</span>
+  <p>Notice that the quotes themselves don't appear in the output — only the text inside them does.</p>
+</div>
+
+<p>You have to use the same type of quote on both sides. Mixing them causes an error:</p>
+
+<pre><code class="language-python">print('I am learning Python")  # ❌ Error — mismatched quotes</code></pre>
+
+<h2>Printing Quotes Inside Text</h2>
+
+<p>What if you want the quote character itself to appear in the output?
+Use the <em>other</em> type of quote as the wrapper:</p>
+
+<pre><code class="language-python">print('"hi"')  # wrap in single quotes to print double quotes
+print("it's")  # wrap in double quotes to print a single quote</code></pre>
+
+<pre><code>"hi"
+it's</code></pre>
+
+<section class="try-python">
+  <template class="try-default-python">
+print("hello")
+print('I am learning Python')
+print('"hi"')
+print("it's")
+  </template>
+</section>
+
+<h2>Numbers vs Text — What's the Difference?</h2>
+
+<p>Both of these print <code>5</code> on screen:</p>
+
+<pre><code class="language-python">print(5)    # number
+print("5")  # text</code></pre>
+
+<p>So why does it matter? Because Python treats them differently when you do something with them:</p>
+
+<pre><code class="language-python">print(5 + 5)     # 10  — Python adds the numbers
+print("5 + 5")   # 5 + 5 — Python prints it exactly as written</code></pre>
+
+<pre><code>10
+5 + 5</code></pre>
+
+<p>When something is wrapped in quotes, Python treats it as <strong>text</strong> and prints it as-is. Without quotes, Python treats it as a <strong>number</strong> and can use it in calculations.</p>
+
+<section class="try-python">
+  <template class="try-default-python">
+print(5 + 5)
+print("5 + 5")
+  </template>
+</section>
+
+<div class="next-lesson">
+  <p>Next you will learn how to store values in variables.</p>
+  <a href="/python/variables">Learn about variables in Python →</a>
+</div>
