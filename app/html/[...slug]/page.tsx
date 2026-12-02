@@ -13,6 +13,8 @@ import ContentNavigation from "@/components/tutorial/ContentNavigation";
 import HtmlContentRenderer from "@/components/ui/HtmlContentRenderer";
 import ProjectEditor from "@/components/ui/ProjectEditor";
 import ArticleFeedback from "@/components/tutorial/ArticleFeedback";
+import TocPanel from "@/components/tutorial/TocPanel";
+import { extractHeadings } from "@/lib/extractHeadings";
 
 interface Props {
   params: Promise<{ slug: string[] }>;
@@ -96,6 +98,7 @@ export default async function HtmlLessonPage({ params }: Props) {
   };
 
   const isProject = slugStr.startsWith("projects/");
+  const headings = isProject ? [] : extractHeadings(html);
 
   if (isProject) {
     return (
@@ -141,6 +144,8 @@ export default async function HtmlLessonPage({ params }: Props) {
   }
 
   return (
+    <>
+    <TocPanel headings={headings} />
     <article className="max-w-3xl mx-auto">
       <script
         type="application/ld+json"
@@ -175,5 +180,6 @@ export default async function HtmlLessonPage({ params }: Props) {
 
       <ContentNavigation basePath="/html" prev={prev} next={next} />
     </article>
+    </>
   );
 }

@@ -7,6 +7,8 @@ import { getContentMeta, getPrevContent, getNextContent, contentRegistry } from 
 import ContentNavigation from "@/components/tutorial/ContentNavigation";
 import HtmlContentRenderer from "@/components/ui/HtmlContentRenderer";
 import ArticleFeedback from "@/components/tutorial/ArticleFeedback";
+import TocPanel from "@/components/tutorial/TocPanel";
+import { extractHeadings } from "@/lib/extractHeadings";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -60,8 +62,11 @@ export default async function JavaScriptLessonPage({ params }: Props) {
 
   const prev = getPrevContent("javascript", slug);
   const next = getNextContent("javascript", slug);
+  const headings = extractHeadings(html);
 
   return (
+    <>
+    <TocPanel headings={headings} />
     <article className="max-w-3xl mx-auto">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-1.5 text-xs text-[#64748b] mb-6">
@@ -97,5 +102,6 @@ export default async function JavaScriptLessonPage({ params }: Props) {
 
       <ContentNavigation basePath="/javascript" prev={prev} next={next} />
     </article>
+    </>
   );
 }

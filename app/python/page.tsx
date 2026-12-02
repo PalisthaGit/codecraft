@@ -54,11 +54,6 @@ export default function PythonRoadmapPage() {
         How I&apos;d Learn Python If I Started Over (A Beginner Roadmap for 2026)
       </h1>
 
-      {/* Byline */}
-      <p className="text-xs text-[#64748b] font-semibold mb-8">
-        Dec 2, 2026 &nbsp;·&nbsp; @pali
-      </p>
-
       {/* Introduction */}
       <p className="text-[0.95rem] leading-[1.8] text-[#374151] mb-4">
         If I had to learn Python from scratch today, I&apos;d do it completely differently.

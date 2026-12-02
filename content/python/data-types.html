@@ -1,0 +1,241 @@
+<div class="definition">
+  Every value in Python has a <strong>data type</strong>. The type tells Python what kind of value it is and what you can do with it.
+</div>
+
+<p>You already know you can print numbers and text in Python. Now it's time to understand what those values actually are. In this guide, you'll learn the four basic data types (integers, floats, strings and booleans), what makes each one different, and how to check a value's type with <code>type()</code>. Every example comes with its output, so open a Python editor and type along as you read.</p>
+
+<h2>What Are Data Types in Python?</h2>
+
+<p>Python has four basic data types you'll use all the time.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data type</th>
+      <th>Short name</th>
+      <th>What it holds</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Integer</td>
+      <td><code>int</code></td>
+      <td>Whole numbers</td>
+      <td><code>5</code>, <code>0</code>, <code>-3</code></td>
+    </tr>
+    <tr>
+      <td>Float</td>
+      <td><code>float</code></td>
+      <td>Numbers with a decimal point</td>
+      <td><code>3.09</code>, <code>1.2</code></td>
+    </tr>
+    <tr>
+      <td>String</td>
+      <td><code>str</code></td>
+      <td>Text</td>
+      <td><code>"Ashley"</code>, <code>'hello'</code></td>
+    </tr>
+    <tr>
+      <td>Boolean</td>
+      <td><code>bool</code></td>
+      <td>True or False</td>
+      <td><code>True</code>, <code>False</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Let's look at each one.</p>
+
+<h2>Integers (int)</h2>
+
+<p>You know you can print a number in Python like this.</p>
+
+<pre><code class="language-python">print(5)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">5</div>
+
+<p>Here, <code>5</code> is a number. More specifically, it's a whole number with no decimal point. In Python, numbers like this are called <strong>integers</strong>. Integers include positive whole numbers, zero and negative numbers.</p>
+
+<pre><code class="language-python">print(1)
+print(0)
+print(-8)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">1
+0
+-8</div>
+
+<h2>Floating-Point Numbers (float)</h2>
+
+<p>Numbers with a decimal point are called <strong>floating-point numbers</strong>, or floats for short. Any number with a decimal point is a float in Python.</p>
+
+<pre><code class="language-python">print(3.09)
+print(1.2)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">3.09
+1.2</div>
+
+<p>Integers and floats are both numeric data types, which means you can do maths with them.</p>
+
+<h2>Strings (str)</h2>
+
+<p>Text in Python is called a <strong>string</strong>. To create a string, wrap the text in quotes. Double quotes and single quotes work exactly the same way.</p>
+
+<pre><code class="language-python">print("Ashley")
+print('Ashley')</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley
+Ashley</div>
+
+<h3>Why "5" Is Not the Same as 5</h3>
+
+<p>When you put a number inside quotes, it's no longer a number. It becomes text. It looks the same when printed, but you can't do calculations with it.</p>
+
+<pre><code class="language-python">print(5 + 5)
+print("5 + 5")</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">10
+5 + 5</div>
+
+<p>Without quotes, Python does the maths. With quotes, Python treats it as text and prints it exactly as written.</p>
+
+<h2>Booleans (bool)</h2>
+
+<p>A boolean is used when the answer is a simple yes or no. For example, is he a student? It's either yes or no, nothing in between.</p>
+
+<p>A boolean can only have two values, <code>True</code> (yes) and <code>False</code> (no).</p>
+
+<pre><code class="language-python">print(True)
+print(False)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">True
+False</div>
+
+<p>Watch out for two things.</p>
+
+<p><strong>1. No quotes.</strong> If you put quotes around <code>True</code> or <code>False</code>, Python treats them as plain text, not booleans.</p>
+
+<p><strong>2. Capital letters.</strong> Python is case-sensitive, so it must be <code>True</code> and <code>False</code>, not <code>true</code> or <code>false</code>.</p>
+
+<pre><code class="language-python">print("True")
+print("False")</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">True
+False</div>
+
+<p>The output looks identical, but behind the scenes it's completely different. <code>"True"</code> is just a word, the same way <code>"5 + 5"</code> was just text. Right now that doesn't seem to matter. But when you start using booleans to make decisions in your code, Python treats a real boolean and a piece of text very differently.</p>
+
+<div class="tip-block">
+  <strong>Remember this.</strong> No quotes means boolean, and quotes mean text.
+</div>
+
+<h2>How to Check the Data Type with type()</h2>
+
+<p>Python has a handy built-in function called <code>type()</code> that tells you the data type of any value. Put the value inside <code>type()</code>, then print it.</p>
+
+<pre><code class="language-python">print(type(5))</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">&lt;class 'int'&gt;</div>
+
+<p><code>int</code> is short for integer, so <code>5</code> is an integer. Don't worry about the word "class" for now. You'll learn about it later.</p>
+
+<p>Now let's check the other types.</p>
+
+<pre><code class="language-python">print(type(3.09))
+print(type("5"))
+print(type(True))
+print(type("True"))</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;
+&lt;class 'str'&gt;</div>
+
+<ul>
+  <li><code>float</code> means <code>3.09</code> is a floating-point number.</li>
+  <li><code>str</code> is short for string. Even though <code>5</code> is a number, the quotes make Python treat <code>"5"</code> as text.</li>
+  <li><code>bool</code> is short for boolean, so <code>True</code> without quotes is a real boolean.</li>
+  <li><code>"True"</code> with quotes is a string, not a boolean.</li>
+</ul>
+
+<p>Whenever you're not sure what type a value is, <code>type()</code> will tell you.</p>
+
+<h2>Quick Recap</h2>
+
+<ul>
+  <li>Python has four basic data types: integer (<code>int</code>), float (<code>float</code>), string (<code>str</code>) and boolean (<code>bool</code>).</li>
+  <li>Integers are whole numbers, and floats are numbers with a decimal point.</li>
+  <li>Strings are text inside quotes. Quotes turn any value into a string, so <code>"5"</code> and <code>"True"</code> are text.</li>
+  <li>Booleans are <code>True</code> or <code>False</code>, with a capital letter and no quotes.</li>
+  <li><code>type()</code> tells you the data type of any value.</li>
+</ul>
+
+<h2>Practice Exercises</h2>
+
+<p>Reading isn't enough. Try these yourself before checking the answers.</p>
+
+<ol>
+  <li>Print a whole number, a decimal number, your name and <code>True</code>.</li>
+  <li>Use <code>type()</code> to check the data type of each one.</li>
+  <li>Print <code>10 + 5</code> without quotes and with quotes. Notice the difference.</li>
+  <li>Check the data type of <code>"False"</code>.</li>
+</ol>
+
+<h3>Answers</h3>
+
+<pre><code class="language-python">print(7)
+print(2.5)
+print("Ashley")
+print(True)
+
+print(type(7))
+print(type(2.5))
+print(type("Ashley"))
+print(type(True))
+
+print(10 + 5)
+print("10 + 5")
+
+print(type("False"))</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">7
+2.5
+Ashley
+True
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;
+15
+10 + 5
+&lt;class 'str'&gt;</div>
+
+<h2>FAQs</h2>
+
+<h3>What are the 4 basic data types in Python?</h3>
+
+<p>The four basic data types are integers (whole numbers), floats (decimal numbers), strings (text) and booleans (<code>True</code> or <code>False</code>).</p>
+
+<h3>How do I check the data type of a variable in Python?</h3>
+
+<p>Use the <code>type()</code> function, for example <code>print(type(age))</code>. It shows the type, such as <code>&lt;class 'int'&gt;</code>.</p>
+
+<h3>What's the difference between True and "True" in Python?</h3>
+
+<p><code>True</code> without quotes is a boolean. <code>"True"</code> with quotes is a string, just a piece of text that happens to spell the word.</p>
+
+<h2>Conclusion</h2>
+
+<p>You now know the four basic Python data types, what makes each one different, and how to check any value's type with <code>type()</code>. Every value you'll ever use in Python has a data type, so this is one of the most important foundations to get right.</p>
+
+<p>Work through the practice exercises to make it stick. Next, you'll learn about variables, so you can store these values and use them again later.</p>

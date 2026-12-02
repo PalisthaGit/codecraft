@@ -48,6 +48,14 @@ export default function HtmlContentRenderer({ html }: HtmlContentRendererProps) 
     // code blocks are in the DOM when the hljs loop runs below.
     renderChallenges(ref.current);
 
+    // Add IDs to headings for TOC anchor links
+    ref.current.querySelectorAll<HTMLElement>("h2, h3").forEach((el) => {
+      if (!el.id) {
+        const text = el.textContent ?? "";
+        el.id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+    });
+
     // Syntax-highlight code blocks
     ref.current.querySelectorAll<HTMLElement>("pre code").forEach((block) => {
       if (!block.dataset.highlighted) {

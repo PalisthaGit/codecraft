@@ -12,5 +12,13 @@ export const pythonLessons: ContentMeta[] = [
     readTime: "10 min read",
     difficulty: "Beginner",
   },
+  {
+    slug: "data-types",
+    title: "Python Data Types Explained for Beginners",
+    navTitle: "Python Data Types",
+    description: "Learn Python's four basic data types: integers, floats, strings and booleans. Understand what makes each one different and how to check a value's type with type().",
+    readTime: "8 min read",
+    difficulty: "Beginner",
+  },
   ...userPythonLessons,
 ];
