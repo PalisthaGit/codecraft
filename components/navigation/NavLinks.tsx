@@ -235,7 +235,7 @@ function FlatSectionNav({
               <NavItem
                 key={lesson.slug}
                 href={href}
-                label={lesson.title}
+                label={lesson.navTitle ?? lesson.title}
                 isActive={pathname === href}
                 isCompleted={completed.has(href)}
                 onNavigate={onNavigate}

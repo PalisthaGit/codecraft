@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next'
 import { htmlLessons } from '@/data/htmlLessons'
 import { cssLessons } from '@/data/cssLessons'
 import { javascriptLessons } from '@/data/javascriptLessons'
+import { pythonLessons } from '@/data/pythonLessons'
+import { contentRegistry } from '@/lib/contentRegistry'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.codingbanana.com'
@@ -25,6 +27,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
+  }))
+
+  const pythonPages = pythonLessons.map((lesson) => ({
+    url: `${base}/python/${lesson.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
+  const blogPages = contentRegistry.blog.lessons.map((lesson) => ({
+    url: `${base}/blog/${lesson.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
   }))
 
   return [
@@ -57,6 +73,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly' as const,
       priority: 0.9,
+    },
+    {
+      url: `${base}/python`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${base}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     },
     {
       url: `${base}/compiler/html`,
@@ -97,5 +125,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...htmlPages,
     ...cssPages,
     ...jsPages,
+    ...pythonPages,
+    ...blogPages,
   ]
 }

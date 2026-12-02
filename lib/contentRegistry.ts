@@ -6,6 +6,7 @@ import { pythonLessons } from "@/data/pythonLessons";
 export interface ContentMeta {
   slug: string;
   title: string;
+  navTitle?: string;
   description: string;
   readTime: string;
   difficulty: string;
