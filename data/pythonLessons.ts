@@ -20,5 +20,13 @@ export const pythonLessons: ContentMeta[] = [
     readTime: "8 min read",
     difficulty: "Beginner",
   },
+  {
+    slug: "variables",
+    title: "Python Variables Explained for Absolute Beginners",
+    navTitle: "Python Variables",
+    description: "Learn what variables are, how to create and change them, how to store text, numbers and booleans, and the naming rules every Python beginner needs to know.",
+    readTime: "12 min read",
+    difficulty: "Beginner",
+  },
   ...userPythonLessons,
 ];

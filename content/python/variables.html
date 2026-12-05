@@ -1,0 +1,563 @@
+<div class="definition">
+  A <strong>variable</strong> is a named container that stores a value. You give it a name, put a value in it, and use that name whenever you need the value.
+</div>
+
+<p>If you've ever written <code>print(5)</code> or <code>print("hello")</code> in Python, you're ready for this one. Every example comes with its output, so open any Python editor and type along as you read. Don't just read — typing the code yourself is how it really sticks.</p>
+
+<h2>What Is a Variable in Python?</h2>
+
+<p>Let's start with a simple question. Why do we even need variables?</p>
+
+<p>Imagine you're writing a program about a student named Ashley. You want to print her name.</p>
+
+<pre><code class="language-python">print("Ashley")</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley</div>
+
+<p>Easy, right? Now imagine her name appears 50 times in your program. You'd have to type "Ashley" 50 times. And if her name changes, you'd have to find and fix all 50 of them. That sounds painful.</p>
+
+<p>This is exactly the problem variables solve.</p>
+
+<p>Think of a variable like a labelled box. You write <code>student_name</code> on the outside of the box and put <code>"Ashley"</code> inside. Whenever you need the name, you don't have to remember it. You just look inside the box called <code>student_name</code>.</p>
+
+<h2>How to Create Your First Variable</h2>
+
+<p>Type this into your editor.</p>
+
+<pre><code class="language-python">student_name = "Ashley"</code></pre>
+
+<p>Every variable assignment has three pieces.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Piece</th>
+      <th>What it is</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>student_name</code></td>
+      <td>The variable's name</td>
+      <td>The label on the box</td>
+    </tr>
+    <tr>
+      <td><code>=</code></td>
+      <td>The assignment operator</td>
+      <td>Puts the value into the box</td>
+    </tr>
+    <tr>
+      <td><code>"Ashley"</code></td>
+      <td>The value</td>
+      <td>What goes inside the box</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>The = Sign Doesn't Mean "Equals" Here</h2>
+
+<p>This is the one thing that trips up almost every beginner, so let's slow down.</p>
+
+<p>In maths class, <code>=</code> means "these two things are equal." In Python, <code>=</code> means something different. It means "store the value on the right inside the variable on the left."</p>
+
+<p>So when you read <code>student_name = "Ashley"</code>, don't read it as "student_name equals Ashley." Read it as "put Ashley into student_name." This is called <strong>assigning a value</strong> to a variable.</p>
+
+<div class="tip-block">
+  <strong>Remember this.</strong> The variable name always goes on the left. The value always goes on the right.
+</div>
+
+<h2>Why Does "Ashley" Have Quotes?</h2>
+
+<p>Ashley is text, and in Python text always needs quotes. Text in quotes is called a <strong>string</strong>. The variable name <code>student_name</code> doesn't get quotes, because it's a name, not text.</p>
+
+<h2>Wait, Why Didn't Anything Happen?</h2>
+
+<p>If you ran that line, you probably noticed the output was completely empty.</p>
+
+<p class="output-label">Output</p>
+<div class="output-block">(nothing is printed)</div>
+
+<p>Don't worry, nothing is broken! Creating a variable only stores the value. It doesn't show anything on the screen. Python quietly put Ashley in the box and moved on. To actually see the value, we need to print it.</p>
+
+<h2>How to Print a Variable</h2>
+
+<p>To see what's inside a variable, put the variable's name inside <code>print()</code>.</p>
+
+<pre><code class="language-python">student_name = "Ashley"
+print(student_name)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley</div>
+
+<p>Here's what happened step by step.</p>
+
+<ol>
+  <li>On the first line, Python stored <code>"Ashley"</code> in a variable called <code>student_name</code>.</li>
+  <li>On the second line, Python saw <code>student_name</code> inside <code>print()</code>, looked inside that box, found Ashley, and printed it.</li>
+</ol>
+
+<p>Notice that Python printed <code>Ashley</code>, not the words <code>"student_name"</code>. When you print a variable, you get what's inside it.</p>
+
+<h3>Don't Put Quotes Around the Variable Name</h3>
+
+<p>This is a very common beginner mistake. Look what happens if we add quotes.</p>
+
+<pre><code class="language-python">student_name = "Ashley"
+print("student_name")</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">student_name</div>
+
+<p>Python printed the actual words "student_name" instead of Ashley. Why? Because anything in quotes is just text to Python. It doesn't know you meant the variable.</p>
+
+<ul>
+  <li>No quotes means "look inside the variable."</li>
+  <li>Quotes means "print this text exactly as it is."</li>
+</ul>
+
+<h3>Spell the Variable Name Exactly the Same</h3>
+
+<p>Python is very strict about names. If you spell the name even slightly differently, Python won't find your box.</p>
+
+<pre><code class="language-python">student_name = "Ashley"
+print(student_nme)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">NameError: name 'student_nme' is not defined. Did you mean: 'student_name'?</div>
+
+<p>A <code>NameError</code> is Python's way of saying "I don't know anything called <code>student_nme</code>." If you ever see this error, the first thing to check is your spelling.</p>
+
+<h3>Create the Variable Before You Use It</h3>
+
+<p>Python reads your code from top to bottom, one line at a time. So you have to create a variable before you print it.</p>
+
+<pre><code class="language-python">print(city)
+city = "Kathmandu"</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">NameError: name 'city' is not defined</div>
+
+<p>When Python reached the first line, the box called <code>city</code> didn't exist yet. Swap the two lines and it works.</p>
+
+<pre><code class="language-python">city = "Kathmandu"
+print(city)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Kathmandu</div>
+
+<h2>How to Change a Variable's Value</h2>
+
+<p>The value inside a variable doesn't have to stay the same forever. You can swap it for something else anytime. Think about a container in your kitchen. Today you keep rice in it. Tomorrow you empty it and put pasta in instead. Same container, different contents.</p>
+
+<pre><code class="language-python">student_name = "Ashley"
+print(student_name)
+
+student_name = "Amar"
+print(student_name)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley
+Amar</div>
+
+<p>Let's walk through it line by line.</p>
+
+<ol>
+  <li><code>student_name = "Ashley"</code> puts Ashley in the box.</li>
+  <li><code>print(student_name)</code> looks inside and prints Ashley.</li>
+  <li><code>student_name = "Amar"</code> takes Ashley out and puts Amar in.</li>
+  <li><code>print(student_name)</code> looks inside again and now prints Amar.</li>
+</ol>
+
+<p>A variable can only hold one value at a time. When you give it a new value, the old one is gone. Ashley wasn't added to Amar. She was replaced. And this is exactly why they're called variables — the value inside can <em>vary</em>, or change.</p>
+
+<h2>Storing Numbers in Variables</h2>
+
+<p>Variables aren't just for text. You can store numbers in them too. Numbers don't need quotes.</p>
+
+<pre><code class="language-python">age = 20
+print(age)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">20</div>
+
+<p>Decimal numbers work the same way.</p>
+
+<pre><code class="language-python">price = 3.09
+print(price)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">3.09</div>
+
+<h2>Doing Maths with Variables</h2>
+
+<p>Once numbers are inside variables, you can do maths using the variable names.</p>
+
+<pre><code class="language-python">number1 = 5
+number2 = 6
+
+print(number1 + number2)
+print(number1 * number2)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">11
+30</div>
+
+<p>Python looked inside <code>number1</code> (found 5), looked inside <code>number2</code> (found 6), and did the maths. You can even store the result of a calculation in a new variable.</p>
+
+<pre><code class="language-python">number1 = 5
+number2 = 6
+total = number1 + number2
+print(total)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">11</div>
+
+<p>Python always works out the right side first (5 + 6 = 11), then stores the answer in <code>total</code>.</p>
+
+<h3>Updating a Number Using Its Own Value</h3>
+
+<p>This one looks strange at first, but you'll use it all the time.</p>
+
+<pre><code class="language-python">score = 10
+score = score + 5
+print(score)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">15</div>
+
+<p>In maths, <code>score = score + 5</code> would make no sense. But remember, in Python <code>=</code> means "store." Python works out the right side first — it takes the current score (10), adds 5 to get 15, and then stores 15 back in <code>score</code>.</p>
+
+<h2>Storing True or False in a Variable</h2>
+
+<p>Variables can also hold <code>True</code> or <code>False</code>. These are called <strong>booleans</strong>, and they're perfect for yes or no questions, like "is this person a student?"</p>
+
+<pre><code class="language-python">is_student = True
+print(is_student)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">True</div>
+
+<p>No quotes here either, and <code>True</code> must start with a capital T.</p>
+
+<h2>Python Figures Out the Type for You</h2>
+
+<p>Notice we never told Python "this is text" or "this is a number." We just stored the value, and Python figured it out on its own. You can check what Python decided with <code>type()</code>.</p>
+
+<pre><code class="language-python">student_name = "Ashley"
+age = 20
+price = 3.09
+is_student = True
+
+print(type(student_name))
+print(type(age))
+print(type(price))
+print(type(is_student))</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;</div>
+
+<p>That's a string (text), an integer (whole number), a float (decimal number) and a boolean (True or False). Some other programming languages make you write the type yourself, but Python handles it for you.</p>
+
+<h2>How to Print Text and a Variable Together</h2>
+
+<p>Printing just "Amar" on its own isn't very clear. You can add a label by putting the text and the variable inside <code>print()</code>, separated by a comma.</p>
+
+<pre><code class="language-python">student_name = "Amar"
+print("Student name:", student_name)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Student name: Amar</div>
+
+<p>Python printed the text in quotes, added a space automatically (that's what the comma does), then looked inside <code>student_name</code> and printed Amar. This works with numbers too.</p>
+
+<pre><code class="language-python">number1 = 5
+number2 = 6
+print("Sum:", number1 + number2)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Sum: 11</div>
+
+<p>You can add as many pieces as you like, as long as you put a comma between each one.</p>
+
+<pre><code class="language-python">name = "Amar"
+age = 20
+print(name, "is", age, "years old")</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Amar is 20 years old</div>
+
+<h2>How to Copy One Variable Into Another</h2>
+
+<p>You can take the value from one variable and put it into another.</p>
+
+<pre><code class="language-python">student1 = "Ashley"
+student2 = "Amar"
+
+student1 = student2
+print(student1)</code></pre>
+
+<p>Before you look at the output, pause for a second. What do you think it prints?</p>
+
+<p class="output-label">Output</p>
+<div class="output-block">Amar</div>
+
+<p>Python worked out the right side first. It looked inside <code>student2</code>, found Amar, and stored Amar in <code>student1</code>. So Ashley was replaced. And what about <code>student2</code>? It still holds Amar. Copying a value doesn't empty the original box.</p>
+
+<pre><code class="language-python">print(student2)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Amar</div>
+
+<h2>How to Name Variables in Python</h2>
+
+<h3>Pick Names That Explain Themselves</h3>
+
+<p>Technically, you can name a variable almost anything. Even a single letter works.</p>
+
+<pre><code class="language-python">a = "Ashley"
+print(a)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley</div>
+
+<p>But imagine coming back to your code a week later and seeing <code>a</code>. What was <code>a</code> again? Compare these two versions.</p>
+
+<pre><code class="language-python"># Unclear names
+x = 25
+y = 3.09
+
+# Clear names
+age = 25
+price = 3.09
+
+print(age, price)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">25 3.09</div>
+
+<p>Both versions run perfectly. But <code>age</code> and <code>price</code> tell you instantly what's stored inside, while <code>x</code> and <code>y</code> tell you nothing.</p>
+
+<h3>The Rules for Naming Variables</h3>
+
+<p>Python has a few rules for names. If you break one, your code won't run.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rule</th>
+      <th>This works</th>
+      <th>This doesn't</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Use only letters, numbers and underscores</td>
+      <td><code>first_name</code>, <code>number1</code></td>
+      <td><code>first-name</code></td>
+    </tr>
+    <tr>
+      <td>Don't start with a number</td>
+      <td><code>number1</code></td>
+      <td><code>1number</code></td>
+    </tr>
+    <tr>
+      <td>No spaces (use an underscore instead)</td>
+      <td><code>first_name</code></td>
+      <td><code>first name</code></td>
+    </tr>
+    <tr>
+      <td>No special characters like -, $ or @</td>
+      <td><code>my_name</code></td>
+      <td><code>my-name</code>, <code>$price</code></td>
+    </tr>
+    <tr>
+      <td>Don't use Python's reserved words</td>
+      <td><code>is_true</code>, <code>my_class</code></td>
+      <td><code>True</code>, <code>False</code>, <code>if</code>, <code>for</code>, <code>class</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Capital Letters Matter</h3>
+
+<p>Python is case-sensitive. That means <code>age</code> and <code>Age</code> are two completely different variables.</p>
+
+<pre><code class="language-python">age = 25
+Age = 30
+print(age)
+print(Age)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">25
+30</div>
+
+<h3>What Happens If You Break a Rule?</h3>
+
+<p>You get an error. Here's what each one looks like so you'll recognise them.</p>
+
+<pre><code class="language-python">1number = 5</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">SyntaxError: invalid decimal literal</div>
+
+<pre><code class="language-python">first name = "Ashley"</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">SyntaxError: invalid syntax</div>
+
+<pre><code class="language-python">True = 5</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">SyntaxError: cannot assign to True</div>
+
+<p>A <code>SyntaxError</code> just means Python doesn't understand how the line is written. Check your variable name against the rules above, fix it, and run it again.</p>
+
+<h3>The Style Python Programmers Use</h3>
+
+<p>On top of the rules, there's a common convention Python programmers follow. Use all lowercase letters and separate words with underscores.</p>
+
+<pre><code class="language-python">first_name = "Ashley"
+total_price = 49.99
+print(first_name, total_price)</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley 49.99</div>
+
+<p>This style is called <strong>snake_case</strong> (because the underscores make it look like a snake lying flat). Your code will still work without it, but using it makes your code look clean and professional.</p>
+
+<h2>Common Beginner Mistakes with Variables</h2>
+
+<p>Everyone makes these at the start, so don't feel bad if you do too.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Mistake</th>
+      <th>Example</th>
+      <th>Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Quotes around the variable name</td>
+      <td><code>print("age")</code></td>
+      <td><code>print(age)</code></td>
+    </tr>
+    <tr>
+      <td>Forgetting quotes around text</td>
+      <td><code>name = Ashley</code></td>
+      <td><code>name = "Ashley"</code></td>
+    </tr>
+    <tr>
+      <td>Using a variable before creating it</td>
+      <td><code>print(city)</code> on line 1</td>
+      <td>Create the variable first</td>
+    </tr>
+    <tr>
+      <td>Spelling the name differently</td>
+      <td><code>print(studnt_name)</code></td>
+      <td>Use the exact same spelling</td>
+    </tr>
+    <tr>
+      <td>Wrong capital letters</td>
+      <td><code>print(Age)</code> when you made <code>age</code></td>
+      <td>Match the capitals exactly</td>
+    </tr>
+    <tr>
+      <td>Putting the value on the left</td>
+      <td><code>"Ashley" = name</code></td>
+      <td>Name on the left, value on the right</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Practice Exercises</h2>
+
+<p>Now it's your turn. Try each exercise yourself before you peek at the answers.</p>
+
+<ol>
+  <li>Create a variable called <code>name</code> and store your name in it. Print it.</li>
+  <li>Create variables for your age and your height. Print both.</li>
+  <li>Use <code>type()</code> to check the data type of all three variables.</li>
+  <li>Change the value of <code>age</code> and print it again.</li>
+  <li>Print a sentence like "Ashley is 20 years old" using your variables and commas.</li>
+</ol>
+
+<h3>Answers</h3>
+
+<pre><code class="language-python">name = "Ashley"
+print(name)
+
+age = 20
+height = 5.4
+print(age)
+print(height)
+
+print(type(name))
+print(type(age))
+print(type(height))
+
+age = 21
+print(age)
+
+print(name, "is", age, "years old")</code></pre>
+
+<p class="output-label">Output</p>
+<div class="output-block">Ashley
+20
+5.4
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+21
+Ashley is 21 years old</div>
+
+<p>Your output will look a little different, because you'll be using your own name, age and height. That's exactly how it should be!</p>
+
+<h2>FAQs</h2>
+
+<h3>What is a variable in Python in simple words?</h3>
+
+<p>A variable is a named container that stores a value. You give it a name, put a value in it, and use the name whenever you need that value.</p>
+
+<h3>How do you create a variable in Python?</h3>
+
+<p>Write a name, an equals sign and a value, like <code>age = 20</code>. That's it. Python doesn't need any special keyword to create a variable.</p>
+
+<h3>Does = mean equals in Python?</h3>
+
+<p>Not quite. In Python, <code>=</code> means "store the value on the right in the variable on the left." To check if two things are equal, Python uses <code>==</code>, which you'll learn about later.</p>
+
+<h3>Can a variable's value change?</h3>
+
+<p>Yes, that's why it's called a variable. Assign a new value and the old one is replaced.</p>
+
+<h3>Why does my variable print the name instead of the value?</h3>
+
+<p>You probably put quotes around the variable name. <code>print("age")</code> prints the word age, while <code>print(age)</code> prints the value inside.</p>
+
+<h3>Why do I get a NameError?</h3>
+
+<p>Usually because the variable name is misspelled, has different capital letters, or you used the variable before creating it.</p>
+
+<h2>Conclusion</h2>
+
+<p>And that's variables! Let's quickly look back at what you learned.</p>
+
+<ul>
+  <li>A variable is a labelled box that stores a value.</li>
+  <li><code>=</code> means "store," not "equals."</li>
+  <li>Printing a variable shows what's inside it, as long as you don't use quotes.</li>
+  <li>A variable holds one value at a time, and you can change it whenever you want.</li>
+  <li>Variables can hold text, numbers, decimals and <code>True</code> or <code>False</code>, and Python figures out the type for you.</li>
+  <li>Good names make your code easy to read, and a few simple rules keep it from breaking.</li>
+</ul>
+
+<p>If some of this still feels new, that's completely normal. Go back, type the examples again, and play around with your own values. The more you experiment, the more natural it feels.</p>
+
+<p>Next up, you'll learn how to take input from the user, so your program can ask a question and store the answer in a variable.</p>
